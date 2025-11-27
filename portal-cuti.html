@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pengajuan Cuti - PT. Placeholder Teknologi Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a5490 0%, #2c7dc4 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #1a5490;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+
+        .info-box h3 {
+            color: #1a5490;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .info-box li {
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a5490;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .file-upload {
+            border: 2px dashed #ccc;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: #1a5490;
+            background: #f8f9ff;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .file-upload-text {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .file-upload small {
+            color: #999;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5490 0%, #2c7dc4 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 84, 144, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .total-days {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .total-days strong {
+            color: #1a5490;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Pengajuan Cuti</h1>
+            <p>PT. Placeholder Teknologi Indonesia</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>ℹ️ Informasi Penting</h3>
+                <ul>
+                    <li>Cuti tahunan harus diajukan minimal 7 hari sebelumnya</li>
+                    <li>Pastikan handover pekerjaan sudah dilakukan</li>
+                    <li>Approval dari atasan maksimal 3 hari kerja</li>
+                    <li>Anda akan menerima notifikasi email setelah submit</li>
+                </ul>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✅ Pengajuan cuti berhasil disubmit! Menunggu approval dari atasan Anda.
+                <br>Notifikasi akan dikirim ke email dalam beberapa menit.
+            </div>
+
+            <form id="leaveForm" onsubmit="submitLeave(event)">
+                <div class="form-group">
+                    <label for="leaveType">Jenis Cuti *</label>
+                    <select id="leaveType" required onchange="updateLeaveInfo()">
+                        <option value="">-- Pilih Jenis Cuti --</option>
+                        <option value="annual">Cuti Tahunan</option>
+                        <option value="sick">Cuti Sakit</option>
+                        <option value="maternity">Cuti Melahirkan</option>
+                        <option value="paternity">Cuti Ayah</option>
+                        <option value="marriage">Cuti Pernikahan</option>
+                        <option value="death-immediate">Cuti Kematian (Keluarga Inti)</option>
+                        <option value="death-other">Cuti Kematian (Keluarga Lainnya)</option>
+                        <option value="hajj">Cuti Haji</option>
+                        <option value="umroh">Cuti Umroh</option>
+                        <option value="unpaid">Cuti Tanpa Gaji</option>
+                    </select>
+                </div>
+
+                <div id="leaveInfo" style="display: none; margin-bottom: 20px;">
+                    <div style="background: #fff9e6; border-left: 4px solid #ffc107; padding: 12px; border-radius: 5px;">
+                        <small id="leaveInfoText" style="color: #856404; font-size: 13px;"></small>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="startDate">Tanggal Mulai *</label>
+                        <input type="date" id="startDate" required onchange="calculateDays()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endDate">Tanggal Selesai *</label>
+                        <input type="date" id="endDate" required onchange="calculateDays()">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Hari Cuti:</label>
+                    <div class="total-days">
+                        <strong id="totalDays">0 hari</strong>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Alasan Cuti *</label>
+                    <textarea id="reason" placeholder="Jelaskan alasan pengajuan cuti Anda..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactPerson">Contact Person Selama Cuti *</label>
+                    <input type="text" id="contactPerson" placeholder="Nama & No. Telp yang bisa dihubungi" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="handover">Handover Kepada *</label>
+                    <input type="text" id="handover" placeholder="Nama karyawan yang menerima handover pekerjaan" required>
+                </div>
+
+                <div class="form-group" id="documentSection" style="display: none;">
+                    <label>Upload Dokumen Pendukung *</label>
+                    <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                        <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                        <p class="file-upload-text">📎 Klik untuk upload dokumen</p>
+                        <small>Format: PDF, JPG, PNG (Max 5MB per file)</small>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #f0f0f0;">
+                    <button type="submit" class="btn btn-primary">📤 Submit Pengajuan</button>
+                    <button type="reset" class="btn btn-secondary" onclick="resetForm()">🔄 Reset Form</button>
+                </div>
+            </form>
+
+            <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 8px; font-size: 13px; color: #666;">
+                <strong>Butuh bantuan?</strong><br>
+                Hubungi HR Department: ext. 2100 | hr@ptplaceholder.co.id
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const leaveTypeInfo = {
+            'annual': 'Jatah: 12 hari per tahun. Dapat diambil bertahap minimal 2 hari.',
+            'sick': 'Jatah: 14 hari per tahun. Wajib surat dokter jika >2 hari berturut-turut.',
+            'maternity': 'Durasi: 3 bulan (90 hari). Dapat diambil max 2 minggu sebelum HPL.',
+            'paternity': 'Durasi: 5 hari kerja. Dapat diambil dalam 30 hari setelah kelahiran.',
+            'marriage': 'Durasi: 3 hari. Berlaku untuk pernikahan pertama. H-7 s/d H+7.',
+            'death-immediate': 'Durasi: 5 hari untuk orangtua/pasangan/anak.',
+            'death-other': 'Durasi: 3 hari untuk mertua/kakek/nenek/saudara kandung.',
+            'hajj': 'Durasi: 40 hari kalender. Minimal masa kerja 5 tahun.',
+            'umroh': 'Durasi: 14 hari kalender. Minimal masa kerja 3 tahun.',
+            'unpaid': 'Maksimal 30 hari per tahun. Perlu approval General Manager.'
+        };
+
+        const requiresDocument = ['sick', 'maternity', 'paternity', 'marriage', 'death-immediate', 'death-other', 'hajj', 'umroh'];
+
+        function updateLeaveInfo() {
+            const leaveType = document.getElementById('leaveType').value;
+            const leaveInfo = document.getElementById('leaveInfo');
+            const leaveInfoText = document.getElementById('leaveInfoText');
+            const documentSection = document.getElementById('documentSection');
+            
+            if (leaveType && leaveTypeInfo[leaveType]) {
+                leaveInfoText.textContent = leaveTypeInfo[leaveType];
+                leaveInfo.style.display = 'block';
+            } else {
+                leaveInfo.style.display = 'none';
+            }
+            
+            // Show document upload for certain leave types
+            if (requiresDocument.includes(leaveType)) {
+                documentSection.style.display = 'block';
+                document.getElementById('fileInput').required = true;
+            } else {
+                documentSection.style.display = 'none';
+                document.getElementById('fileInput').required = false;
+            }
+        }
+
+        function calculateDays() {
+            const startDate = new Date(document.getElementById('startDate').value);
+            const endDate = new Date(document.getElementById('endDate').value);
+            
+            if (startDate && endDate && endDate >= startDate) {
+                const diffTime = Math.abs(endDate - startDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+                
+                // Count only weekdays
+                let weekdays = 0;
+                let currentDate = new Date(startDate);
+                while (currentDate <= endDate) {
+                    const day = currentDate.getDay();
+                    if (day !== 0 && day !== 6) { // Not Sunday (0) or Saturday (6)
+                        weekdays++;
+                    }
+                    currentDate.setDate(currentDate.getDate() + 1);
+                }
+                
+                document.getElementById('totalDays').textContent = `${weekdays} hari kerja`;
+            } else {
+                document.getElementById('totalDays').textContent = '0 hari';
+            }
+        }
+
+        function submitLeave(event) {
+            event.preventDefault();
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Reset form after 3 seconds
+            setTimeout(() => {
+                document.getElementById('leaveForm').reset();
+                successMessage.style.display = 'none';
+                document.getElementById('totalDays').textContent = '0 hari';
+                document.getElementById('leaveInfo').style.display = 'none';
+                document.getElementById('documentSection').style.display = 'none';
+                
+                const uploadText = document.querySelector('.file-upload-text');
+                if (uploadText) {
+                    uploadText.textContent = '📎 Klik untuk upload dokumen';
+                }
+            }, 3000);
+            
+            return false;
+        }
+
+        function resetForm() {
+            document.getElementById('totalDays').textContent = '0 hari';
+            document.getElementById('leaveInfo').style.display = 'none';
+            document.getElementById('documentSection').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            
+            const uploadText = document.querySelector('.file-upload-text');
+            if (uploadText) {
+                uploadText.textContent = '📎 Klik untuk upload dokumen';
+            }
+        }
+
+        // Update file upload label when files are selected
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const fileCount = e.target.files.length;
+            const uploadText = document.querySelector('.file-upload-text');
+            if (fileCount > 0) {
+                uploadText.textContent = `✓ ${fileCount} file terpilih`;
+            } else {
+                uploadText.textContent = '📎 Klik untuk upload dokumen';
+            }
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('startDate').setAttribute('min', today);
+        document.getElementById('endDate').setAttribute('min', today);
+    </script>
+</body>
+</html>
