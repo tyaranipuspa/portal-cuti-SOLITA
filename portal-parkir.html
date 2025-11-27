@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pendaftaran Parkir - PT. Placeholder Teknologi Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a5490 0%, #2c7dc4 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #1a5490;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+
+        .info-box h3 {
+            color: #1a5490;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .info-box li {
+            margin-bottom: 5px;
+        }
+
+        .parking-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .parking-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .parking-card.highlight {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .parking-card h4 {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .parking-card .title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .parking-card .detail {
+            font-size: 12px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a5490;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .file-upload {
+            border: 2px dashed #ccc;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .file-upload:hover {
+            border-color: #1a5490;
+            background: #f8f9ff;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .file-upload-text {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .file-upload small {
+            color: #999;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5490 0%, #2c7dc4 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 84, 144, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cost-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .cost-row.highlight {
+            background: #e7f3ff;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #1a5490;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .charging-info {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .charging-info p {
+            color: #155724;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .parking-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Pendaftaran Parkir</h1>
+            <p>PT. Placeholder Teknologi Indonesia</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>ℹ️ Informasi Parkir</h3>
+                <ul>
+                    <li>Parkir motor: Gratis untuk semua karyawan</li>
+                    <li>Parkir mobil: Subsidi berbeda per level jabatan</li>
+                    <li>Sticker parkir wajib ditempel di kendaraan</li>
+                    <li>Charging station: 10 slot tersedia (gratis)</li>
+                    <li>Sticker diberikan dalam 3 hari kerja setelah approval</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 15px; color: #333; font-size: 16px;">Alokasi & Biaya Parkir Mobil</h3>
+            <div class="parking-cards">
+                <div class="parking-card">
+                    <h4>BOD/C-Level</h4>
+                    <div class="title">GRATIS</div>
+                    <div class="detail">
+                        • Reserved parking (Lantai 1)<br>
+                        • Slot dengan nama<br>
+                        • Biaya: Rp 0
+                    </div>
+                </div>
+                <div class="parking-card">
+                    <h4>Manager & Senior Manager</h4>
+                    <div class="title">SUBSIDI 50%</div>
+                    <div class="detail">
+                        • Lantai 1 & 2<br>
+                        • First come first served<br>
+                        • Biaya: Rp 250.000/bulan
+                    </div>
+                </div>
+                <div class="parking-card">
+                    <h4>Staff & Supervisor</h4>
+                    <div class="title">BIAYA PENUH</div>
+                    <div class="detail">
+                        • Lantai 2, 3 & area luar<br>
+                        • First come first served<br>
+                        • Biaya: Rp 500.000/bulan
+                    </div>
+                </div>
+                <div class="parking-card highlight">
+                    <h4>⚡ Mobil Listrik</h4>
+                    <div class="title">CHARGING GRATIS</div>
+                    <div class="detail">
+                        • 10 slot charging station<br>
+                        • Max parkir 4 jam saat charging<br>
+                        • Booking via ParkingPro app
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✅ Pendaftaran parkir berhasil disubmit!<br>
+                Sticker parkir akan dikirim dalam 3 hari kerja. Check email untuk instruksi pengambilan.
+            </div>
+
+            <form id="parkingForm" onsubmit="submitParking(event)">
+                <div class="form-group">
+                    <label for="vehicleType">Jenis Kendaraan *</label>
+                    <select id="vehicleType" required onchange="updateParkingInfo()">
+                        <option value="">-- Pilih Jenis Kendaraan --</option>
+                        <option value="motor">Motor</option>
+                        <option value="mobil">Mobil</option>
+                        <option value="mobil-listrik">Mobil Listrik (EV)</option>
+                    </select>
+                </div>
+
+                <div id="levelSection" style="display: none;">
+                    <div class="form-group">
+                        <label for="employeeLevel">Level Jabatan *</label>
+                        <select id="employeeLevel" required onchange="updateCostInfo()">
+                            <option value="">-- Pilih Level Jabatan --</option>
+                            <option value="bod">BOD/C-Level</option>
+                            <option value="manager">Manager/Senior Manager</option>
+                            <option value="staff">Staff/Supervisor</option>
+                        </select>
+                    </div>
+
+                    <div id="costDisplay" class="cost-display">
+                        <div class="cost-row">
+                            <span>Biaya Parkir per Bulan:</span>
+                            <span id="parkingCost">Rp 0</span>
+                        </div>
+                        <div class="cost-row">
+                            <span>Subsidi Perusahaan:</span>
+                            <span id="subsidyAmount">Rp 0</span>
+                        </div>
+                        <div class="cost-row highlight">
+                            <span>Yang Anda Bayar:</span>
+                            <span id="finalCost">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chargingInfo" class="charging-info">
+                    <p>⚡ <strong>Info Charging Station:</strong><br>
+                    Anda berhak menggunakan charging station gratis. Listrik ditanggung perusahaan. Maksimal parkir 4 jam saat charging.</p>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="vehicleBrand">Merk Kendaraan *</label>
+                        <input type="text" id="vehicleBrand" placeholder="contoh: Honda, Toyota" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleModel">Model/Tipe *</label>
+                        <input type="text" id="vehicleModel" placeholder="contoh: Civic, Avanza" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="vehicleYear">Tahun Kendaraan *</label>
+                        <input type="number" id="vehicleYear" placeholder="contoh: 2020" min="1980" max="2025" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleColor">Warna *</label>
+                        <input type="text" id="vehicleColor" placeholder="contoh: Hitam, Putih" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="plateNumber">Nomor Plat *</label>
+                    <input type="text" id="plateNumber" placeholder="contoh: B 1234 XYZ" required style="text-transform: uppercase;">
+                </div>
+
+                <div class="form-group">
+                    <label for="simNumber">Nomor SIM *</label>
+                    <input type="text" id="simNumber" placeholder="Nomor SIM yang masih berlaku" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="simExpiry">Tanggal Berlaku SIM *</label>
+                    <input type="date" id="simExpiry" required>
+                </div>
+
+                <h3 style="margin: 25px 0 15px 0; color: #333; font-size: 16px;">Upload Dokumen *</h3>
+                
+                <div class="warning-box">
+                    <p><strong>Dokumen yang harus diupload:</strong><br>
+                    1. Foto/Scan STNK (harus masih berlaku)<br>
+                    2. Foto kendaraan (tampak depan & samping)<br>
+                    3. Foto/Scan SIM (yang masih berlaku)</p>
+                </div>
+
+                <div class="form-group">
+                    <label>1. STNK Kendaraan *</label>
+                    <div class="file-upload" onclick="document.getElementById('stnkFile').click()">
+                        <input type="file" id="stnkFile" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <p class="file-upload-text">📄 Upload STNK</p>
+                        <small>PDF, JPG, PNG (Max 5MB)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>2. Foto Kendaraan *</label>
+                    <div class="file-upload" onclick="document.getElementById('vehiclePhoto').click()">
+                        <input type="file" id="vehiclePhoto" accept=".jpg,.jpeg,.png" multiple required>
+                        <p class="file-upload-text">📷 Upload Foto Kendaraan</p>
+                        <small>JPG, PNG (Max 5MB per file)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>3. SIM (Surat Izin Mengemudi) *</label>
+                    <div class="file-upload" onclick="document.getElementById('simFile').click()">
+                        <input type="file" id="simFile" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <p class="file-upload-text">🪪 Upload SIM</p>
+                        <small>PDF, JPG, PNG (Max 5MB)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyContact">Nomor HP untuk Emergency *</label>
+                    <input type="tel" id="emergencyContact" placeholder="contoh: 08123456789" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Catatan Tambahan (Opsional)</label>
+                    <textarea id="notes" placeholder="Informasi tambahan jika ada..." style="min-height: 60px;"></textarea>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; color: #555;">
+                    <strong>⚠️ Peraturan Parkir:</strong><br>
+                    • Kecepatan maksimal di area parkir: 10 km/jam<br>
+                    • Dilarang parkir di jalur pemadam kebakaran<br>
+                    • Wajib mengunci kendaraan dan mengamankan barang berharga<br>
+                    • Perusahaan tidak bertanggung jawab atas kehilangan/kerusakan
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #f0f0f0;">
+                    <button type="submit" class="btn btn-primary">📤 Submit Pendaftaran</button>
+                    <button type="reset" class="btn btn-secondary" onclick="resetForm()">🔄 Reset Form</button>
+                </div>
+            </form>
+
+            <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 8px; font-size: 13px; color: #666;">
+                <strong>Butuh bantuan?</strong><br>
+                GA Department: ext. 2300 | ga@ptplaceholder.co.id<br>
+                Security Control: ext. 2911 (24/7)<br>
+                Portal: https://ga.ptplaceholder.co.id/parking
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const parkingCosts = {
+            'bod': { monthly: 0, subsidy: 0, final: 0, label: 'BOD/C-Level' },
+            'manager': { monthly: 500000, subsidy: 250000, final: 250000, label: 'Manager/Senior Manager' },
+            'staff': { monthly: 500000, subsidy: 0, final: 500000, label: 'Staff/Supervisor' }
+        };
+
+        function updateParkingInfo() {
+            const vehicleType = document.getElementById('vehicleType').value;
+            const levelSection = document.getElementById('levelSection');
+            const chargingInfo = document.getElementById('chargingInfo');
+            
+            if (vehicleType === 'mobil' || vehicleType === 'mobil-listrik') {
+                levelSection.style.display = 'block';
+                
+                if (vehicleType === 'mobil-listrik') {
+                    chargingInfo.style.display = 'block';
+                } else {
+                    chargingInfo.style.display = 'none';
+                }
+            } else {
+                levelSection.style.display = 'none';
+                chargingInfo.style.display = 'none';
+                document.getElementById('costDisplay').style.display = 'none';
+            }
+        }
+
+        function updateCostInfo() {
+            const vehicleType = document.getElementById('vehicleType').value;
+            const level = document.getElementById('employeeLevel').value;
+            const costDisplay = document.getElementById('costDisplay');
+            
+            if ((vehicleType === 'mobil' || vehicleType === 'mobil-listrik') && level && parkingCosts[level]) {
+                const cost = parkingCosts[level];
+                
+                document.getElementById('parkingCost').textContent = 'Rp ' + formatRupiah(cost.monthly);
+                document.getElementById('subsidyAmount').textContent = '- Rp ' + formatRupiah(cost.subsidy);
+                document.getElementById('finalCost').textContent = 'Rp ' + formatRupiah(cost.final);
+                
+                costDisplay.style.display = 'block';
+            } else {
+                costDisplay.style.display = 'none';
+            }
+        }
+
+        function formatRupiah(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function submitParking(event) {
+            event.preventDefault();
+            
+            // Validate SIM expiry date
+            const simExpiry = new Date(document.getElementById('simExpiry').value);
+            const today = new Date();
+            
+            if (simExpiry < today) {
+                alert('⚠️ SIM Anda sudah expired! Mohon perpanjang SIM terlebih dahulu.');
+                return false;
+            }
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Reset form after 3 seconds
+            setTimeout(() => {
+                document.getElementById('parkingForm').reset();
+                successMessage.style.display = 'none';
+                resetForm();
+            }, 4000);
+            
+            return false;
+        }
+
+        function resetForm() {
+            document.getElementById('levelSection').style.display = 'none';
+            document.getElementById('costDisplay').style.display = 'none';
+            document.getElementById('chargingInfo').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            
+            // Reset file upload labels
+            const fileInputs = ['stnkFile', 'vehiclePhoto', 'simFile'];
+            fileInputs.forEach(id => {
+                const input = document.getElementById(id);
+                const uploadDiv = input.parentElement;
+                const text = uploadDiv.querySelector('.file-upload-text');
+                if (text) {
+                    text.textContent = text.textContent.split('✓')[0].trim();
+                }
+            });
+        }
+
+        // Update file upload labels when files are selected
+        ['stnkFile', 'vehiclePhoto', 'simFile'].forEach(id => {
+            document.getElementById(id).addEventListener('change', function(e) {
+                const uploadDiv = this.parentElement;
+                const text = uploadDiv.querySelector('.file-upload-text');
+                if (this.files.length > 0) {
+                    const originalText = text.textContent.split('✓')[0].trim();
+                    const fileCount = this.files.length > 1 ? ` (${this.files.length} file)` : '';
+                    text.textContent = `✓ ${originalText}${fileCount}`;
+                }
+            });
+        });
+
+        // Set minimum date for SIM expiry to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('simExpiry').setAttribute('min', today);
+
+        // Auto uppercase plate number
+        document.getElementById('plateNumber').addEventListener('input', function(e) {
+            this.value = this.value.toUpperCase();
+        });
+    </script>
+</body>
+</html>
