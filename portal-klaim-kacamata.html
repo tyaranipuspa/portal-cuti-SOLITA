@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Klaim Kacamata - PT. Placeholder Teknologi Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a5490 0%, #2c7dc4 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #1a5490;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+
+        .info-box h3 {
+            color: #1a5490;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .info-box li {
+            margin-bottom: 5px;
+        }
+
+        .subsidy-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .subsidy-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .subsidy-card h4 {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .subsidy-card .amount {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .subsidy-card .detail {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a5490;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .file-upload {
+            border: 2px dashed #ccc;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .file-upload:hover {
+            border-color: #1a5490;
+            background: #f8f9ff;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .file-upload-text {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .file-upload small {
+            color: #999;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .file-requirement {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .file-requirement small {
+            color: #856404;
+            font-size: 13px;
+            display: block;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5490 0%, #2c7dc4 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 84, 144, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cost-summary {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .cost-row.total {
+            border-top: 2px solid #ddd;
+            padding-top: 8px;
+            font-weight: bold;
+            color: #1a5490;
+            font-size: 16px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .subsidy-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👓 Klaim Kacamata</h1>
+            <p>PT. Placeholder Teknologi Indonesia</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>ℹ️ Syarat Klaim Kacamata</h3>
+                <ul>
+                    <li>Karyawan tetap dengan masa kerja minimal 6 bulan</li>
+                    <li>Belum pernah klaim dalam 24 bulan terakhir</li>
+                    <li>Memiliki surat keterangan dari dokter mata</li>
+                    <li>Untuk keperluan medis (bukan kosmetik/fashion)</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 15px; color: #333; font-size: 16px;">Besaran Maksimal Klaim per Level</h3>
+            <div class="subsidy-cards">
+                <div class="subsidy-card">
+                    <h4>Staff/Junior</h4>
+                    <div class="amount">Rp 1,5jt</div>
+                    <div class="detail">Frame: 500rb<br>Lensa: 1jt</div>
+                </div>
+                <div class="subsidy-card">
+                    <h4>Senior/Supervisor</h4>
+                    <div class="amount">Rp 2,25jt</div>
+                    <div class="detail">Frame: 750rb<br>Lensa: 1,5jt</div>
+                </div>
+                <div class="subsidy-card">
+                    <h4>Manager+</h4>
+                    <div class="amount">Rp 3jt</div>
+                    <div class="detail">Frame: 1jt<br>Lensa: 2jt</div>
+                </div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✅ Klaim kacamata berhasil disubmit!<br>
+                Proses verifikasi maksimal 7 hari kerja. Dana akan ditransfer dalam 14 hari kerja jika disetujui.
+            </div>
+
+            <form id="claimForm" onsubmit="submitClaim(event)">
+                <div class="form-group">
+                    <label for="employeeLevel">Level Jabatan *</label>
+                    <select id="employeeLevel" required onchange="updateSubsidyInfo()">
+                        <option value="">-- Pilih Level Jabatan --</option>
+                        <option value="staff">Staff/Junior</option>
+                        <option value="senior">Senior/Supervisor</option>
+                        <option value="manager">Manager ke atas</option>
+                    </select>
+                </div>
+
+                <div id="subsidyInfo" style="display: none; margin-bottom: 20px;">
+                    <div style="background: #e7f3ff; border-left: 4px solid #2196F3; padding: 12px; border-radius: 5px;">
+                        <small id="subsidyInfoText" style="color: #0d47a1; font-size: 13px;"></small>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="doctorName">Nama Dokter Mata *</label>
+                        <input type="text" id="doctorName" placeholder="Dr. ..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorDate">Tanggal Periksa *</label>
+                        <input type="date" id="doctorDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="opticName">Nama Optik *</label>
+                    <input type="text" id="opticName" placeholder="Nama toko optik tempat pembelian" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="frameCost">Biaya Frame (Rp) *</label>
+                        <input type="number" id="frameCost" placeholder="0" min="0" required oninput="calculateTotal()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lensCost">Biaya Lensa (Rp) *</label>
+                        <input type="number" id="lensCost" placeholder="0" min="0" required oninput="calculateTotal()">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Ringkasan Biaya:</label>
+                    <div class="cost-summary">
+                        <div class="cost-row">
+                            <span>Biaya Frame:</span>
+                            <span id="frameDisplay">Rp 0</span>
+                        </div>
+                        <div class="cost-row">
+                            <span>Biaya Lensa:</span>
+                            <span id="lensDisplay">Rp 0</span>
+                        </div>
+                        <div class="cost-row total">
+                            <span>Total Biaya:</span>
+                            <span id="totalDisplay">Rp 0</span>
+                        </div>
+                        <div class="cost-row" style="color: #28a745; font-weight: 600; margin-top: 5px;">
+                            <span>Estimasi Reimbursement:</span>
+                            <span id="reimbursementDisplay">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="warningExceed" class="warning-box" style="display: none;">
+                    <p>⚠️ Total biaya melebihi batas maksimal untuk level Anda. Reimbursement hanya sampai batas maksimal.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="lensType">Jenis Lensa</label>
+                    <select id="lensType">
+                        <option value="single">Single Vision (Minus/Plus)</option>
+                        <option value="progressive">Progressive/Multifokal (+20% subsidi)</option>
+                        <option value="bluelight">Anti-radiasi/Blue Light</option>
+                        <option value="photochromic">Photochromic/Transitions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bankName">Nama Bank *</label>
+                    <input type="text" id="bankName" placeholder="contoh: BCA, Mandiri, BNI" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="accountNumber">Nomor Rekening *</label>
+                        <input type="text" id="accountNumber" placeholder="contoh: 1234567890" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accountName">Nama Pemilik Rekening *</label>
+                        <input type="text" id="accountName" placeholder="Sesuai buku tabungan" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Catatan Tambahan (Opsional)</label>
+                    <textarea id="notes" placeholder="Informasi tambahan jika ada..."></textarea>
+                </div>
+
+                <h3 style="margin: 25px 0 15px 0; color: #333; font-size: 16px;">Upload Dokumen *</h3>
+                
+                <div class="file-requirement">
+                    <small><strong>Dokumen yang harus diupload:</strong><br>
+                    1. Surat keterangan dokter mata (max 3 bulan)<br>
+                    2. Resep kacamata dari dokter<br>
+                    3. Kwitansi/invoice pembelian (original)<br>
+                    4. Foto kacamata yang dibeli<br>
+                    5. Fotokopi kartu karyawan</small>
+                </div>
+
+                <div class="form-group">
+                    <label>1. Surat Keterangan Dokter *</label>
+                    <div class="file-upload" onclick="document.getElementById('doctorLetter').click()">
+                        <input type="file" id="doctorLetter" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <p class="file-upload-text">📄 Upload Surat Dokter</p>
+                        <small>PDF, JPG, PNG (Max 5MB)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>2. Resep Kacamata *</label>
+                    <div class="file-upload" onclick="document.getElementById('prescription').click()">
+                        <input type="file" id="prescription" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <p class="file-upload-text">📄 Upload Resep</p>
+                        <small>PDF, JPG, PNG (Max 5MB)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>3. Kwitansi/Invoice Pembelian *</label>
+                    <div class="file-upload" onclick="document.getElementById('receipt').click()">
+                        <input type="file" id="receipt" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <p class="file-upload-text">📄 Upload Kwitansi</p>
+                        <small>PDF, JPG, PNG (Max 5MB)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>4. Foto Kacamata *</label>
+                    <div class="file-upload" onclick="document.getElementById('glassesPhoto').click()">
+                        <input type="file" id="glassesPhoto" accept=".jpg,.jpeg,.png" required>
+                        <p class="file-upload-text">📷 Upload Foto Kacamata</p>
+                        <small>JPG, PNG (Max 5MB)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>5. Fotokopi Kartu Karyawan *</label>
+                    <div class="file-upload" onclick="document.getElementById('employeeCard').click()">
+                        <input type="file" id="employeeCard" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <p class="file-upload-text">🪪 Upload Kartu Karyawan</p>
+                        <small>PDF, JPG, PNG (Max 5MB)</small>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #f0f0f0;">
+                    <button type="submit" class="btn btn-primary">📤 Submit Klaim</button>
+                    <button type="reset" class="btn btn-secondary" onclick="resetForm()">🔄 Reset Form</button>
+                </div>
+            </form>
+
+            <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 8px; font-size: 13px; color: #666;">
+                <strong>Butuh bantuan?</strong><br>
+                HR Benefits: ext. 2145 | benefits@ptplaceholder.co.id<br>
+                Lokasi: Gedung A, Lantai 3, Room 305
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const subsidyLimits = {
+            'staff': { frame: 500000, lens: 1000000, total: 1500000, label: 'Staff/Junior' },
+            'senior': { frame: 750000, lens: 1500000, total: 2250000, label: 'Senior/Supervisor' },
+            'manager': { frame: 1000000, lens: 2000000, total: 3000000, label: 'Manager ke atas' }
+        };
+
+        function updateSubsidyInfo() {
+            const level = document.getElementById('employeeLevel').value;
+            const subsidyInfo = document.getElementById('subsidyInfo');
+            const subsidyInfoText = document.getElementById('subsidyInfoText');
+            
+            if (level && subsidyLimits[level]) {
+                const limit = subsidyLimits[level];
+                subsidyInfoText.innerHTML = `
+                    <strong>Batas maksimal untuk ${limit.label}:</strong><br>
+                    Frame: Rp ${formatRupiah(limit.frame)} | 
+                    Lensa: Rp ${formatRupiah(limit.lens)} | 
+                    Total: Rp ${formatRupiah(limit.total)}
+                `;
+                subsidyInfo.style.display = 'block';
+            } else {
+                subsidyInfo.style.display = 'none';
+            }
+            
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const level = document.getElementById('employeeLevel').value;
+            const frameCost = parseInt(document.getElementById('frameCost').value) || 0;
+            const lensCost = parseInt(document.getElementById('lensCost').value) || 0;
+            const totalCost = frameCost + lensCost;
+            
+            document.getElementById('frameDisplay').textContent = 'Rp ' + formatRupiah(frameCost);
+            document.getElementById('lensDisplay').textContent = 'Rp ' + formatRupiah(lensCost);
+            document.getElementById('totalDisplay').textContent = 'Rp ' + formatRupiah(totalCost);
+            
+            if (level && subsidyLimits[level]) {
+                const limit = subsidyLimits[level];
+                const frameReimburse = Math.min(frameCost, limit.frame);
+                const lensReimburse = Math.min(lensCost, limit.lens);
+                const totalReimburse = Math.min(frameReimburse + lensReimburse, limit.total);
+                
+                document.getElementById('reimbursementDisplay').textContent = 'Rp ' + formatRupiah(totalReimburse);
+                
+                const warningBox = document.getElementById('warningExceed');
+                if (totalCost > limit.total) {
+                    warningBox.style.display = 'block';
+                } else {
+                    warningBox.style.display = 'none';
+                }
+            } else {
+                document.getElementById('reimbursementDisplay').textContent = 'Rp 0';
+            }
+        }
+
+        function formatRupiah(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function submitClaim(event) {
+            event.preventDefault();
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Reset form after 3 seconds
+            setTimeout(() => {
+                document.getElementById('claimForm').reset();
+                successMessage.style.display = 'none';
+                resetForm();
+            }, 4000);
+            
+            return false;
+        }
+
+        function resetForm() {
+            document.getElementById('subsidyInfo').style.display = 'none';
+            document.getElementById('warningExceed').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            
+            document.getElementById('frameDisplay').textContent = 'Rp 0';
+            document.getElementById('lensDisplay').textContent = 'Rp 0';
+            document.getElementById('totalDisplay').textContent = 'Rp 0';
+            document.getElementById('reimbursementDisplay').textContent = 'Rp 0';
+            
+            // Reset file upload labels
+            const fileInputs = ['doctorLetter', 'prescription', 'receipt', 'glassesPhoto', 'employeeCard'];
+            fileInputs.forEach(id => {
+                const input = document.getElementById(id);
+                const uploadDiv = input.parentElement;
+                const text = uploadDiv.querySelector('.file-upload-text');
+                if (text) {
+                    text.textContent = text.textContent.split('✓')[0].trim();
+                }
+            });
+        }
+
+        // Update file upload labels when files are selected
+        ['doctorLetter', 'prescription', 'receipt', 'glassesPhoto', 'employeeCard'].forEach(id => {
+            document.getElementById(id).addEventListener('change', function(e) {
+                const uploadDiv = this.parentElement;
+                const text = uploadDiv.querySelector('.file-upload-text');
+                if (this.files.length > 0) {
+                    const originalText = text.textContent.split('✓')[0].trim();
+                    text.textContent = `✓ ${originalText}`;
+                }
+            });
+        });
+
+        // Set maximum date for doctor visit to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('doctorDate').setAttribute('max', today);
+        
+        // Set minimum date to 3 months ago (requirement: not older than 3 months)
+        const threeMonthsAgo = new Date();
+        threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+        const minDate = threeMonthsAgo.toISOString().split('T')[0];
+        document.getElementById('doctorDate').setAttribute('min', minDate);
+    </script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Klaim Lembur - PT. Placeholder Teknologi Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a5490 0%, #2c7dc4 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #1a5490;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+
+        .info-box h3 {
+            color: #1a5490;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .info-box li {
+            margin-bottom: 5px;
+        }
+
+        .formula-box {
+            background: #fff9e6;
+            border: 2px dashed #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .formula-box h4 {
+            color: #856404;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .formula-box .formula {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a5490;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5490 0%, #2c7dc4 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 84, 144, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .calculation-result {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .calculation-result h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            padding: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+
+        .calc-row.total {
+            background: rgba(255,255,255,0.2);
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+            padding: 12px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .warning-box p {
+            color: #856404;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .time-input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .time-input-group input {
+            flex: 1;
+        }
+
+        .time-input-group span {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .breakdown-table {
+            width: 100%;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .breakdown-table td {
+            padding: 5px;
+        }
+
+        .breakdown-table td:last-child {
+            text-align: right;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .calc-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⏰ Pengajuan Lembur</h1>
+            <p>PT. Placeholder Teknologi Indonesia</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>ℹ️ Ketentuan Lembur</h3>
+                <ul>
+                    <li>Minimal lembur yang dibayar: 1 jam</li>
+                    <li>Lembur <30 menit tidak dihitung</li>
+                    <li>Maksimal lembur: 4 jam/hari, 14 jam/minggu, 40 jam/bulan</li>
+                    <li>Wajib approval dari atasan langsung</li>
+                    <li>Clock-in/out wajib di sistem attendance</li>
+                </ul>
+            </div>
+
+            <div class="formula-box">
+                <h4>📐 Rumus Perhitungan (PP 35/2021)</h4>
+                <div class="formula">Upah Lembur/Jam = Gaji Pokok ÷ 173</div>
+                <div class="formula">Weekday: Jam 1 = 1.5× | Jam 2+ = 2×</div>
+                <div class="formula">Weekend/Libur: Jam 1-7 = 2× | Jam 8 = 3× | Jam 9+ = 4×</div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✅ Pengajuan lembur berhasil disubmit!<br>
+                Menunggu approval dari atasan. Upah lembur akan dibayar bersama gaji bulan berikutnya.
+            </div>
+
+            <form id="overtimeForm" onsubmit="submitOvertime(event)">
+                <div class="form-group">
+                    <label for="overtimeDate">Tanggal Lembur *</label>
+                    <input type="date" id="overtimeDate" required onchange="checkDayType()">
+                </div>
+
+                <div class="form-group">
+                    <label for="dayType">Jenis Hari *</label>
+                    <select id="dayType" required onchange="calculateOvertime()">
+                        <option value="">-- Pilih Jenis Hari --</option>
+                        <option value="weekday">Hari Kerja (Senin-Jumat)</option>
+                        <option value="weekend">Akhir Pekan (Sabtu-Minggu)</option>
+                        <option value="holiday">Hari Libur Nasional</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="startTime">Jam Mulai Lembur *</label>
+                        <input type="time" id="startTime" required onchange="calculateOvertime()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endTime">Jam Selesai Lembur *</label>
+                        <input type="time" id="endTime" required onchange="calculateOvertime()">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="baseSalary">Gaji Pokok (Rp) *</label>
+                    <input type="number" id="baseSalary" placeholder="contoh: 10000000" min="0" required oninput="calculateOvertime()">
+                    <small style="color: #666; font-size: 12px; display: block; margin-top: 5px;">
+                        💡 Hanya gaji pokok, tidak termasuk tunjangan
+                    </small>
+                </div>
+
+                <div id="calculationResult" class="calculation-result">
+                    <h3>💰 Perhitungan Upah Lembur</h3>
+                    <div class="calc-row">
+                        <span>Gaji Pokok:</span>
+                        <span id="salaryDisplay">Rp 0</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Upah Lembur per Jam:</span>
+                        <span id="hourlyRateDisplay">Rp 0</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Total Jam Lembur:</span>
+                        <span id="totalHoursDisplay">0 jam</span>
+                    </div>
+                    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.3);">
+                        <table class="breakdown-table" id="breakdownTable">
+                            <!-- Will be populated by JS -->
+                        </table>
+                    </div>
+                    <div class="calc-row total">
+                        <span>TOTAL UPAH LEMBUR:</span>
+                        <span id="totalOvertimeDisplay">Rp 0</span>
+                    </div>
+                </div>
+
+                <div id="warningMaxHours" class="warning-box">
+                    <p>⚠️ Lembur melebihi batas maksimal 4 jam per hari. Mohon pertimbangkan kesehatan dan keselamatan kerja.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="workDescription">Deskripsi Pekerjaan *</label>
+                    <textarea id="workDescription" placeholder="Jelaskan pekerjaan yang dilakukan selama lembur..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="approverName">Nama Atasan (Approver) *</label>
+                    <input type="text" id="approverName" placeholder="Nama atasan yang meng-approve lembur" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectName">Nama Project/Task (Opsional)</label>
+                    <input type="text" id="projectName" placeholder="contoh: Project Deployment Alpha">
+                </div>
+
+                <div class="form-group">
+                    <label>Fasilitas yang Diminta:</label>
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+                        <label style="display: flex; align-items: center; font-weight: normal; cursor: pointer;">
+                            <input type="checkbox" id="mealVoucher" style="width: auto; margin-right: 8px;">
+                            <span>Meal Voucher (Rp 35.000 untuk weekday >2 jam, Rp 50.000 untuk weekend)</span>
+                        </label>
+                        <label style="display: flex; align-items: center; font-weight: normal; cursor: pointer;">
+                            <input type="checkbox" id="transport" style="width: auto; margin-right: 8px;">
+                            <span>Transport Reimbursement (Rp 50.000 weekday, Rp 75.000 weekend)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Catatan Tambahan (Opsional)</label>
+                    <textarea id="notes" placeholder="Informasi tambahan jika ada..."></textarea>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #f0f0f0;">
+                    <button type="submit" class="btn btn-primary">📤 Submit Pengajuan</button>
+                    <button type="reset" class="btn btn-secondary" onclick="resetForm()">🔄 Reset Form</button>
+                </div>
+            </form>
+
+            <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 8px; font-size: 13px; color: #666;">
+                <strong>Informasi Lembur</strong><br>
+                HR Payroll: ext. 2110 | payroll@ptplaceholder.co.id<br>
+                Portal Lembur: https://ot.ptplaceholder.co.id
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkDayType() {
+            const dateInput = document.getElementById('overtimeDate').value;
+            if (!dateInput) return;
+            
+            const date = new Date(dateInput);
+            const dayOfWeek = date.getDay();
+            const dayTypeSelect = document.getElementById('dayType');
+            
+            // Auto-select based on day of week
+            if (dayOfWeek === 0 || dayOfWeek === 6) {
+                dayTypeSelect.value = 'weekend';
+            } else {
+                dayTypeSelect.value = 'weekday';
+            }
+            
+            calculateOvertime();
+        }
+
+        function calculateOvertime() {
+            const baseSalary = parseInt(document.getElementById('baseSalary').value) || 0;
+            const startTime = document.getElementById('startTime').value;
+            const endTime = document.getElementById('endTime').value;
+            const dayType = document.getElementById('dayType').value;
+            
+            if (!baseSalary || !startTime || !endTime || !dayType) {
+                document.getElementById('calculationResult').style.display = 'none';
+                return;
+            }
+            
+            // Calculate hours
+            const start = new Date('2000-01-01 ' + startTime);
+            const end = new Date('2000-01-01 ' + endTime);
+            let diffMs = end - start;
+            
+            // Handle overnight overtime
+            if (diffMs < 0) {
+                diffMs += 24 * 60 * 60 * 1000;
+            }
+            
+            const totalMinutes = Math.floor(diffMs / (1000 * 60));
+            let totalHours = totalMinutes / 60;
+            
+            // Round to nearest hour (30 mins = 1 hour, <30 mins = 0)
+            if (totalMinutes % 60 < 30) {
+                totalHours = Math.floor(totalHours);
+            } else {
+                totalHours = Math.ceil(totalHours);
+            }
+            
+            if (totalHours === 0) {
+                document.getElementById('calculationResult').style.display = 'none';
+                return;
+            }
+            
+            // Check max hours warning
+            const warningBox = document.getElementById('warningMaxHours');
+            if (totalHours > 4) {
+                warningBox.style.display = 'block';
+            } else {
+                warningBox.style.display = 'none';
+            }
+            
+            // Calculate hourly rate
+            const hourlyRate = baseSalary / 173;
+            
+            // Calculate overtime pay based on day type
+            let breakdown = [];
+            let totalOvertimePay = 0;
+            
+            if (dayType === 'weekday') {
+                // Weekday: Hour 1 = 1.5x, Hour 2+ = 2x
+                if (totalHours >= 1) {
+                    const hour1Pay = hourlyRate * 1.5;
+                    breakdown.push({ label: 'Jam 1 (1.5×)', amount: hour1Pay });
+                    totalOvertimePay += hour1Pay;
+                }
+                if (totalHours > 1) {
+                    const remainingHours = totalHours - 1;
+                    const remainingPay = hourlyRate * 2 * remainingHours;
+                    breakdown.push({ label: `Jam 2-${totalHours} (2×)`, amount: remainingPay });
+                    totalOvertimePay += remainingPay;
+                }
+            } else {
+                // Weekend/Holiday: Hours 1-7 = 2x, Hour 8 = 3x, Hour 9+ = 4x
+                const hours1to7 = Math.min(totalHours, 7);
+                if (hours1to7 > 0) {
+                    const pay1to7 = hourlyRate * 2 * hours1to7;
+                    breakdown.push({ label: `Jam 1-${hours1to7} (2×)`, amount: pay1to7 });
+                    totalOvertimePay += pay1to7;
+                }
+                if (totalHours >= 8) {
+                    const hour8Pay = hourlyRate * 3;
+                    breakdown.push({ label: 'Jam 8 (3×)', amount: hour8Pay });
+                    totalOvertimePay += hour8Pay;
+                }
+                if (totalHours > 8) {
+                    const remainingHours = totalHours - 8;
+                    const remainingPay = hourlyRate * 4 * remainingHours;
+                    breakdown.push({ label: `Jam 9-${totalHours} (4×)`, amount: remainingPay });
+                    totalOvertimePay += remainingPay;
+                }
+            }
+            
+            // Display results
+            document.getElementById('salaryDisplay').textContent = 'Rp ' + formatRupiah(baseSalary);
+            document.getElementById('hourlyRateDisplay').textContent = 'Rp ' + formatRupiah(Math.round(hourlyRate));
+            document.getElementById('totalHoursDisplay').textContent = totalHours + ' jam';
+            document.getElementById('totalOvertimeDisplay').textContent = 'Rp ' + formatRupiah(Math.round(totalOvertimePay));
+            
+            // Display breakdown
+            const breakdownTable = document.getElementById('breakdownTable');
+            breakdownTable.innerHTML = '';
+            breakdown.forEach(item => {
+                const row = breakdownTable.insertRow();
+                const cell1 = row.insertCell(0);
+                const cell2 = row.insertCell(1);
+                cell1.textContent = item.label;
+                cell2.textContent = 'Rp ' + formatRupiah(Math.round(item.amount));
+                cell1.style.opacity = '0.9';
+            });
+            
+            document.getElementById('calculationResult').style.display = 'block';
+        }
+
+        function formatRupiah(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function submitOvertime(event) {
+            event.preventDefault();
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Reset form after 3 seconds
+            setTimeout(() => {
+                document.getElementById('overtimeForm').reset();
+                successMessage.style.display = 'none';
+                resetForm();
+            }, 4000);
+            
+            return false;
+        }
+
+        function resetForm() {
+            document.getElementById('calculationResult').style.display = 'none';
+            document.getElementById('warningMaxHours').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        // Set maximum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('overtimeDate').setAttribute('max', today);
+        
+        // Set minimum date to 30 days ago
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+        const minDate = thirtyDaysAgo.toISOString().split('T')[0];
+        document.getElementById('overtimeDate').setAttribute('min', minDate);
+    </script>
+</body>
+</html>
